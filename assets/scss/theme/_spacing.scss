@@ -1,0 +1,48 @@
+
+@use '../utils' as *;
+
+/*---------------------------------
+	1.1 Default Spacing SCSS
+---------------------------------*/
+
+// space style
+
+.section-space {
+	padding-top: 120px;
+	padding-bottom: 120px;
+	@media #{$md} {
+		padding-top: 80px;
+		padding-bottom: 80px;
+	}
+	@media #{$sm} {
+		padding-top: 70px;
+		padding-bottom: 70px;
+	}
+}
+
+// only top
+.section-space-top {
+	padding-top: 120px;
+	@media #{$md} {
+		padding-top: 80px;
+	}
+	@media #{$sm,$xs} {
+		padding-top: 70px;
+	}
+}
+
+// only bottom
+.section-space-bottom {
+	padding-bottom: 120px;
+	@media #{$md} {
+		padding-bottom: 80px;
+	}
+	@media #{$sm,$xs} {
+		padding-bottom: 70px;
+	}
+}
+
+// section space
+.section-title-space {
+	margin-bottom: 45px;
+}

@@ -1,0 +1,72 @@
+@use '../utils' as *;
+
+/*----------------------------------------
+   2.15 Basic navigation
+-----------------------------------------*/
+
+// new
+.rs-swiper-btn-wrapper{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.rs-swiper-btn{
+    width: 40px;
+    height: 40px;
+    background: var(--rs-theme-secondary);
+    color: var(--rs-theme-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 14px;
+    transition: all 0.3s 0s ease-out;
+    cursor: pointer;
+    @include rtl  {
+        transform: rotateY(-180deg);
+    }
+    &.is-large{
+        width: 70px;
+        height: 70px;
+        border: 1px solid rgba(255, 255, 255, 0.125);
+        backdrop-filter: blur(21px);
+        background: rgba(255, 255, 255, 0.168);
+        border-radius: 0%;
+        font-size: 20px;
+        &:hover{
+            background: var(--rs-primary);
+        }
+
+    }
+    &.is-red{
+        background: var(--rs-red);
+            &:hover{
+                background: var(--rs-theme-black);
+            }
+    }
+    &.is-blue{
+        background: var(--rs-blue);
+            &:hover{
+                background: var(--rs-orange);
+            }
+    }
+    &.has-radius-small{
+        border-radius: 3px;
+    }
+    &:hover{
+        background: var(--rs-theme-primary);
+        color: var(--rs-theme-secondary);
+    }
+}
+
+// common swiper button
+.rs-swiper{
+    .swiper-button-prev,
+    .swiper-button-next{
+        position: unset;
+        margin-top: 0;
+        &::after{
+            content: none;
+        }
+    }
+}

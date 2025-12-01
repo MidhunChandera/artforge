@@ -1,0 +1,253 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*   4.14 portfolio css
+/*----------------------------------------*/
+
+.rs-pricing {
+    &-one {
+        position: relative;
+        z-index: 1;
+        overflow-x: clip;
+        .pricing-shape{
+            position: absolute;
+            left: -100px;
+            top: -160px;
+            z-index: -1;
+        }
+        .pricing-bg-thumb{
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            left: 0;
+            top: 0;
+            background-position: top center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            z-index: -1;
+            &::before{
+                position: absolute;
+                content: "";
+                width: 100%;
+                height: 100%;
+                top: 0;
+                left: 0;
+                background: var(--rs-dark-blue);
+                opacity: .85;
+                z-index: -1;
+            }
+        }
+        .is-yearly{
+            display: none;
+        }
+        .rs-pricing-switcher{
+            &.switched{
+                .is-yearly{
+                    display: block;
+                }
+                .is-monthly{
+                    display: none;
+                }
+            }
+        }
+        .pricing-item{
+            padding: 40px 40px 40px 40px;
+            border-radius: 5px;
+            background: var(--rs-white);
+            transition: all 0.5s ease;
+            box-shadow: 0px 0px 49px 0px rgba(0, 0, 0, 0.04);
+            @media #{$laptop}{
+                padding: 30px 30px 30px 30px;
+            }
+            &.is-active{
+                .rs-btn{
+                    &.has-gradient-purple {
+                        position: relative;
+                        overflow: hidden;
+                        color: var(--rs-white);
+                        font-weight: 400;
+                        padding: 15px 35px;
+                        background: linear-gradient(-132deg, #FD644F 0%, #F28E26 100%);
+                        z-index: 0;
+                        &::before {
+                            content: '';
+                            position: absolute;
+                            inset: 0;
+                            background: linear-gradient(132deg, #685BE8 0%, #9289F1 100%);
+                            opacity: 0;
+                            transition: opacity 0.4s ease-out;
+                            z-index: -1;
+                        }
+                        &:hover::before {
+                            opacity: 1;
+                        }
+	                }
+                }
+            }
+        }
+        .pricing-description {
+	        margin-top: 5px;
+            font-size: 16px;
+        }
+        .pricing-amount-wrapper{
+            display: flex;
+            align-items: end;
+            gap: 6px;
+            margin-top: 25px;
+            margin-bottom: 35px;
+        }
+        .pricing-amount{
+            color: var(--rs-title-secondary);
+        }
+        .pricing-title {
+	        color: var(--rs-title-secondary);
+        }
+        .pricing-duration{
+            font-size: 17px;
+            font-weight: 500;
+        }
+        .pricing-feature{
+            ul{
+                li{
+                    list-style: none;
+                    position: relative;
+                    padding-inline-start: 30px;
+                    display: flex;
+                    align-items: center;
+                    font-weight: 500;
+                    &:not(:last-child){
+                        margin-bottom: 13px;
+                    }
+                    &::before{
+                        content: "\eb7b";
+                        color: var(--rs-theme-purple-light);
+                        font-size: 21px;
+                        margin: 0;
+                        font-weight: 400;
+                        display: inline-block;
+                        font-family: "remixicon";
+                        position: absolute;
+                        inset-inline-start: 0;
+                    }
+                    &.close{
+                        color: #666;
+                        &::before{
+                            content: "\eb99";
+                            color: #666;
+                        }
+                    }
+                }
+            }
+        }
+        .pricing-feature-title{
+            font-weight: 600;
+            color: var(--rs-title-secondary);
+            margin-top: 40px;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        &.has-theme-primary{
+            .pricing-shape{
+                position: absolute;
+                width: 115px;
+                inset-inline-start: 60px;
+                top: 120px;
+                animation: rs-scale-three 3s ease-in-out alternate infinite;
+                -webkit-animation: rs-scale-three 3s ease-in-out alternate infinite;
+                @media #{$xl}{
+                    top: 50px;
+                    inset-inline-start: 30px;
+                }
+                @media #{$sm}{
+                    display: none;
+                }
+            }
+            .pricing-item{
+                background: var(--rs-theme-secondary);
+            }
+            .pricing-title{
+                color: var(--rs-white);
+            }
+            .pricing-description{
+                color: var(--rs-white);
+            }
+            .pricing-amount{
+                color: var(--rs-theme-primary);
+            }
+            .pricing-duration{
+                color: var(--rs-theme-primary);
+            }
+            .pricing-feature-title{
+                color: var(--rs-white);
+            }
+            .pricing-feature{
+                ul{
+                    li{
+                        color: var(--rs-white);
+                        &::before{
+                            color: var(--rs-theme-primary);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// pricing switcher
+.pricing-switcher-wrapper {
+    display: inline-flex;
+    gap: 20px;
+    justify-content: center;
+    width: 100%;
+    align-items: center;
+    span {
+        display: inline-block;
+        cursor: pointer;
+        color: var(--rs-title-primary);
+    }
+    .switcher {
+        width: 50px;
+        height: 30px;
+        border-radius: 30px;
+        position: relative;
+        box-shadow: inset 0 0 8px 3px rgba(0,0,0,.2);
+        background-image: linear-gradient(132deg, #FD644F 0%, #F28E26 100%);
+        &::after {
+            position: absolute;
+            content: "";
+            top: 2px;
+            inset-inline-start: 2px;
+            height: 25px;
+            width: 25px;
+            border-radius: 50%;
+            background: #fff;
+            transition: all .3s;
+        }
+        &.has-primary{
+            background: var(--rs-theme-secondary);
+            &::after{
+                background: var(--rs-theme-primary);
+            }
+        }
+    }
+}
+
+// switcher
+.rs-pricing-switcher {
+    &:not(.switched){
+        .btn-yearly{
+            opacity: .6;
+        }
+    }
+    &.switched {
+        .btn-monthly{
+            opacity: .6;
+        }
+        .switcher {
+            &:after {
+                inset-inline-start: calc(100% - 27px);
+            }
+        }
+    }
+}

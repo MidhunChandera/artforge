@@ -1,0 +1,297 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  4.15 process css
+/*----------------------------------------*/
+
+.rs-work-process {
+    &-one {
+        position: relative;
+        z-index: 1;
+        overflow-x: clip;
+        .work-process-inner {
+            overflow-y: scroll;
+            height: 552px;
+            padding-inline-end: 25px;
+            &::-webkit-scrollbar{
+                width: 6px;
+            }
+            &::-webkit-scrollbar-track{
+                background: #ecfbae;
+            }
+            &::-webkit-scrollbar-thumb{
+                background-color: var(--rs-theme-secondary);
+                border-radius: 6px;
+            }
+        }
+        .work-process-item {
+            display: flex;
+            padding: 33px 30px 35px 35px;
+            border: 1px solid #EBEBEB;
+            border-radius: 30px 30px 30px 30px;
+            gap: 20px 50px;
+            align-items: start;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            background: var(--rs-white);
+            @media #{$laptop} {
+                gap: 20px 30px;
+            }
+            @media #{$mobile} {
+                padding: 25px 25px 25px 25px;
+                flex-wrap: wrap;
+                flex-direction: column-reverse;
+            }
+            &:not(:last-child) {
+                margin-bottom: 20px;
+            }
+            &.active {
+                .work-process-bg-thumb {
+                    inset-inline-start: 0;
+                    width: 100%;
+                    opacity: 1;
+                }
+                .work-process-title {
+                    color: var(--rs-white);
+                }
+                .work-process-description {
+                    color: var(--rs-white);
+                }
+                .work-process-number {
+                    color: var(--rs-theme-primary);
+                }
+            }
+            &:hover {
+                .work-process-bg-thumb {
+                    inset-inline-start: 0;
+                    width: 100%;
+                    opacity: 1;
+                }
+                .work-process-title {
+                    color: var(--rs-white);
+                }
+                .work-process-description {
+                    color: var(--rs-white);
+                }
+                .work-process-number {
+                    color: var(--rs-theme-primary);
+                }
+            }
+        }
+        .work-process-bg-thumb {
+            position: absolute;
+            width: 0;
+            height: 100%;
+            top: 0;
+            background-repeat: no-repeat;
+            background-size: cover;
+            border-radius: 10px 10px 10px 10px;
+            z-index: -1;
+            transition: all .5s ease;
+            width: 100%;
+            opacity: 0;
+            inset-inline-start: -30%;
+        }
+        .work-process-title {
+            color: var(--rs-title-primary);
+            margin-bottom: 15px;
+        }
+        .work-process-description {
+            color: var(--rs-text-primary);
+        }
+        .work-process-number {
+            color: var(--rs-title-primary);
+            font-size: 60px;
+            font-weight: 700;
+            line-height: .9;
+            @media #{$laptop} {
+                font-size: 45px;
+            }
+            @media #{$mobile} {
+                font-size: 40px;
+            }
+        }
+        .work-process-wrapper {
+            margin-inline-start: 30px;
+            @media #{$laptop}{
+                margin-inline-start: 0px;
+            }
+        }
+        &.has-theme-primary{
+            .work-process-thumb{
+                @media #{$laptop}{
+                    position: sticky;
+                    top: 110px;
+                }
+                @media #{$md}{
+                    position: relative;
+                    top: unset;
+                }
+                img{
+                    width: 100%;
+                    border-radius: 20px;
+                }
+            }
+            .work-process-shape{
+                position: absolute;
+                inset-inline-end: 300px;
+                @media #{$laptop}{
+                   inset-inline-end: 100px; 
+                }
+                @media #{$md}{
+                    display: none;
+                }
+            }
+        }
+    }
+    &-two{
+        .section-title{
+            &.has-padding{
+                padding-inline-start: 120px;
+                @media #{$laptop}{
+                    padding-inline-start: 50px;
+                }
+                @media #{$md}{
+                    padding-inline-start: 0px;
+                }
+            }
+        }
+        .work-process-top {
+            display: grid;
+            grid-template-columns: 630px auto;
+            gap: 30px 40px;
+            border-bottom: 2px solid #E7E7E8;
+            padding-bottom: 55px;
+            align-items: center;
+            @media #{$laptop}{
+                grid-template-columns: 570px auto;
+                gap: 30px 30px;
+            }
+            @media #{$lg}{
+                grid-template-columns: 400px auto;
+            }
+            @media #{$md}{
+                grid-template-columns: auto;
+                padding-bottom: 0;
+                border: none;
+            }
+        }
+        .work-process-item-wrapper{
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 30px;
+            @media #{$xs}{
+                grid-template-columns: repeat(1,1fr);
+            }
+        }
+        .work-process-item{
+            background: var(--rs-bg-secondary);
+            padding-top: 25px;
+            padding-bottom: 30px;
+            padding-left: 25px;
+            padding-right: 25px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            @media #{$sm}{
+                padding: 20px;
+            }
+            @media #{$xs}{
+                padding: 30px;
+            }
+        }
+        .work-process-number{
+            font-size: 36px;
+            font-weight: 700;
+            color: #E7E7E7;
+            display: inline-block;
+            line-height: 1;
+        }
+        .work-process-title {
+            margin-top: 10px;
+            margin-bottom: 6px;
+        }
+        .work-process-shape-one {
+            position: absolute;
+            left: 50%;
+            transform: translate(-50%);
+            bottom: -60px;
+            @media #{$md}{
+                display: none;
+            }
+        }
+        .work-process-shape-two {
+            position: absolute;
+            left: 50%;
+            transform: translate(-50%);
+            bottom: -60px;
+            @media #{$md}{
+                display: none;
+            }
+        }
+        .work-process-shape-three {
+            position: absolute;
+            left: 50%;
+            transform: translate(-50%);
+            top: -60px;
+            transform: rotate(180deg);
+            @media #{$md}{
+                display: none;
+            }
+        }
+        .work-process-shape-four {
+            position: absolute;
+            left: 50%;
+            transform: translate(-50%);
+            top: -60px;
+            transform: rotate(180deg);
+            @media #{$md}{
+                display: none;
+            }
+        }
+        .work-process-bottom {
+            display: grid;
+            grid-template-columns: 630px auto;
+            gap: 30px 150px;
+        }
+        .work-process-bottom {
+            display: grid;
+            grid-template-columns: 630px auto;
+            gap: 30px 150px;
+            padding-top: 55px;
+            align-items: center;
+            @media #{$laptop}{
+                gap: 30px 30px;
+            }
+            @media #{$lg}{
+                grid-template-columns: 550px auto;
+            }
+            @media #{$md}{
+                grid-template-columns: auto;
+                padding-top: 30px;
+            }
+        }
+        .work-process-section-description {
+	        max-width: 470px;
+            @media #{$md}{
+                max-width: 100%;
+            }
+        }
+        .work-process-description{
+            margin-bottom: 0;
+        }
+        &.has-bg-primary{
+            .work-process-item{
+                background: #F0F5DA;
+                text-align: start;
+                border-radius: 10px;
+            }
+            .work-process-number{
+                color: #E0E5CC;
+            }
+        }
+    }
+}
+
+

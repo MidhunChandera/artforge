@@ -1,0 +1,151 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  4.6 call to action css
+/*----------------------------------------*/
+
+.rs-cta {
+    &-one{
+        overflow-x: clip;
+        .cta-wrapper {
+            display: grid;
+            grid-template-columns: 760px auto;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+            @media #{$lg}{
+                grid-template-columns: 600px auto;
+            }
+            @media #{$md}{
+                grid-template-columns: 470px auto;
+            }
+            @media #{$sm}{
+                grid-template-columns: auto;
+            }
+        }
+    }
+    &-two{
+        background: var(--rs-bg-brown);
+        .cta-wrapper {
+            display: grid;
+            grid-template-columns: 200px 650px 365px;
+            gap: 30px 50px;
+            align-items: center;
+            @media #{$laptop}{
+                gap: 30px 30px;
+                grid-template-columns: 200px 500px 350px;
+            }
+            @media #{$lg}{
+                grid-template-columns: 195px 400px 300px;
+            }
+            @media #{$md}{
+                grid-template-columns: 200px 400px;
+            }
+            @media #{$sm}{
+                grid-template-columns: auto;
+                text-align: center;
+            }
+        }
+        .section-title{
+            @media #{$laptop}{
+                font-size: 36px;
+            }
+            @media #{$lg}{
+                font-size: 32px;
+            }
+            @media #{$md}{
+                font-size: 30px;
+            }
+        }
+        .cta-thumb{
+            @media #{$sm}{
+                width: 200px;
+                margin: 0 auto;
+            }
+            img{
+                width: 100%;
+            }
+        }
+        .cta-content {
+            @media #{$md}{
+                width: 400px;
+            }
+            @media #{$sm}{
+                width: 100%;
+            }
+        }
+        .cta-btn{
+            @media #{$sm}{
+                display: flex;
+                justify-content: center;
+            }
+        }
+    }
+    &-three{
+        overflow-x: clip;
+        .cta-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 30px 100px;
+            position: relative;
+            z-index: 1;
+            padding-top: 110px;
+            padding-bottom: 110px;
+            padding-inline-start: 85px;
+            padding-inline-end: 85px;
+            @media #{$laptop}{
+                padding-top: 70px;
+                padding-bottom: 70px;
+                padding-inline-start: 70px;
+                padding-inline-end: 70px;
+            }
+            @media #{$lg}{
+                padding-top: 40px;
+                padding-bottom: 40px;
+                padding-inline-start: 40px;
+                padding-inline-end: 40px;
+                gap: 30px 30px;
+            }
+            @media #{$sm}{
+                padding-top: 30px;
+                padding-bottom: 30px;
+                padding-inline-start: 30px;
+                padding-inline-end: 30px;
+            }
+            @media #{$mobile}{
+                padding-top: 20px;
+                padding-bottom: 20px;
+                padding-inline-start: 15px;
+                padding-inline-end: 15px;
+            }
+            @media #{$md}{
+                flex-wrap: wrap;
+            }
+        }
+        .section-title{
+            color: var(--rs-white);
+        }
+        .cta-description{
+            color: var(--rs-white);
+        }
+        .cta-bg-thumb{
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-position: top center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            z-index: -1;
+        }
+        .cta-content-right {
+            max-width: 327px;
+            margin-left: auto;
+            @media #{$md}{
+                max-width: 100%;
+                margin-left: unset;
+            }
+        }
+    }
+}

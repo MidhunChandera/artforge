@@ -1,0 +1,149 @@
+@use '../utils' as *;
+
+/*----------------------------------------*/
+/* 2.13 line css
+/*----------------------------------------*/
+
+// line one
+.rs-common-line {
+	.line {
+		&__wrap {
+			&::before {
+				width: 1px;
+				height: 100%;
+				position: absolute;
+				content: "";
+				background: #EFEFEF;
+				z-index: -1;
+				top: 0;
+				left: 50%;
+				@media #{$md}{
+					left: 38%;
+				}
+			}
+			&::after {
+				width: 1px;
+				height: 100%;
+				position: absolute;
+				content: "";
+				background: #EFEFEF;
+				z-index: -1;
+				top: 0;
+				left: 302px;
+
+				@media #{$laptop} {
+					left: 100px;
+				}
+			}
+		}
+		&__wrap-two {
+			&::before {
+				width: 1px;
+				height: 100%;
+				position: absolute;
+				content: "";
+				background: #EFEFEF;
+				z-index: -1;
+				top: 0;
+				right: 625px;
+				@media #{$laptop}{
+					right: 450px;
+				}
+				@media #{$lg}{
+					right: 350px;
+				}
+				@media #{$md}{
+					right: 300px;
+				}
+			}
+			&::after {
+				width: 1px;
+				height: 100%;
+				position: absolute;
+				content: "";
+				background: #EFEFEF;
+				z-index: -1;
+				top: 0;
+				right: 300px;
+				@media #{$laptop} {
+					right: 100px;
+				}
+			}
+		}
+		&__wrap-three {
+			width: 1px;
+			height: 100%;
+			position: absolute;
+			content: "";
+			background: #EFEFEF;
+			z-index: -1;
+			top: 0;
+			left: 627px;
+			@media #{$laptop}{
+				left: 450px;
+			}
+			@media #{$lg}{
+				left: 350px;
+			}
+			@media #{$md}{
+				display: none;
+			}
+		}
+	}
+}
+
+// line two
+.rs-common-line-two {
+	.line {
+		&__wrap {
+			&::before {
+				width: 1px;
+				height: 100%;
+				position: absolute;
+				content: "";
+				background: #EFEFEF;
+				z-index: -1;
+				top: 0;
+				left:735px;
+			}
+			&::after {
+				width: 1px;
+				height: 100%;
+				position: absolute;
+				content: "";
+				background: #EFEFEF;
+				z-index: -1;
+				top: 0;
+				left: 300px;
+				@media #{$laptop} {
+					left: 100px;
+				}
+			}
+		}
+		&__wrap-two {
+			&::before {
+				width: 1px;
+				height: 100%;
+				position: absolute;
+				content: "";
+				background: #EFEFEF;
+				z-index: -1;
+				top: 0;
+				inset-inline-end: 735px;
+			}
+			&::after {
+				width: 1px;
+				height: 100%;
+				position: absolute;
+				content: "";
+				background: #EFEFEF;
+				z-index: -1;
+				top: 0;
+				inset-inline-end: 300px;
+				@media #{$laptop} {
+					right: 100px;
+				}
+			}
+		}
+	}
+}

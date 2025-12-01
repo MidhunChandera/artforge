@@ -1,0 +1,122 @@
+@use '../utils' as *;
+
+/*----------------------------------------
+   2.17 Basic pagination
+-----------------------------------------*/
+
+.rs-pagination {
+   &.swiper-pagination {
+      position: unset;
+      overflow: visible;
+      font-size: unset;
+      transform: unset !important;
+      width: 100% !important;
+      .swiper-pagination-bullet {
+            background: #CDD5D9;
+            border-radius: 0;
+            height: 6px;
+            margin: 0 6px;
+            width: 30px;
+            transform: unset;
+            opacity: unset;
+            &:hover{
+               background: var(--rs-theme-primary);
+            }
+            &.swiper-pagination-bullet-active {
+               background: var(--rs-theme-primary);
+            }
+      }
+      &.has-orange{
+         .swiper-pagination-bullet {
+            background: #695CE8;
+            &:hover{
+               background: #FA6E46;
+            }
+            &.swiper-pagination-bullet-active {
+               background: #FA6E46;
+            }
+         }
+      }
+      &.has-purple{
+         .swiper-pagination-bullet {
+            background: #DFDEF7;
+            &:hover{
+               background: var(--rs-theme-purple);
+            }
+            &.swiper-pagination-bullet-active {
+               background: var(--rs-theme-purple);
+            }
+         }
+      }
+      &.has-green{
+         .swiper-pagination-bullet {
+            background: #C9F31D6B;
+            &:hover{
+               background: var(--rs-theme-primary);
+            }
+            &.swiper-pagination-bullet-active {
+               background: var(--rs-theme-primary);
+            }
+         }
+      }
+      &.has-circle {
+         .swiper-pagination-bullet {
+            width: 10px;
+            height: 10px;
+            margin: 0 6px;
+            border-radius: 50%;
+            &::before {
+               content: none;
+            }
+         }
+      }
+   }
+}
+
+// common nav
+.common-pagination {
+   margin-top: 45px;
+   ul {
+      display: inline-flex;
+      gap: 10px;
+      li {
+         list-style: none;
+         &.current {
+            background: var(--rs-theme-primary);
+         }
+         a {
+               width: 40px;
+               height: 40px;
+               display: flex;
+               align-items: center;
+               justify-content: center;
+               border: 1px solid rgba(0,0,0,.11);
+               color: var(--rs-black);
+               border-radius: 50%;
+               position: relative;
+               &:hover{
+                  background: var(--rs-theme-primary);
+                  border-color: var(--rs-theme-primary);
+               }
+               &.current{
+                  background: var(--rs-theme-primary);
+                  color: var(--rs-black);
+                  border: none;
+               }
+               &.is-next{
+                  &::before{
+                     position: absolute;
+                     font-family: remixicon !important;
+                     font-size: 16px;
+                     line-height: 1;
+                     opacity: 1;
+                     content: "\ea6c";
+                     left: 50%;
+                     top: 50%;
+                     transform: translate(-50%,-50%);
+                  }
+               }
+            }
+      }
+   }
+}

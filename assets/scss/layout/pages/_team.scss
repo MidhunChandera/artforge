@@ -1,0 +1,386 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  4.19 Team css
+/*----------------------------------------*/
+
+.rs-team {
+    &-one{
+        overflow-x: clip;
+        .team-wrapper{
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            @media #{$md}{
+               grid-template-columns: repeat(3,1fr); 
+            }
+            @media #{$sm}{
+               grid-template-columns: repeat(2,1fr); 
+            }
+            @media #{$xs}{
+               grid-template-columns: repeat(1,1fr); 
+            }
+        }
+        .team-item{
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            &:hover{
+                .team-content{
+                    transform: translate(-50%,-35px);
+                    opacity: 1;
+                    visibility: visible;
+                }
+                .team-thumb{
+                    img{
+                        transform: scale(1.1);
+                    }
+                }
+            }
+        }
+        .team-content{
+            width: 100%;
+            position: absolute;
+            bottom: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+            padding: 0 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            @media #{$laptop}{
+                padding: 0 50px;
+            }
+            @media #{$xl}{
+                padding: 0 30px;
+            }
+        }
+        .team-content-inner{
+            background: var(--rs-theme-primary);
+            padding: 15px 20px 15px 25px;
+            border-radius: 10px;
+            @media #{$lg}{
+                padding: 15px 20px 15px 20px;
+            }
+        }
+        .team-thumb{
+            overflow: hidden;
+            img{
+                width: 100%;
+                transition: all .7s ease;
+            }
+        }
+        .team-title{
+            font-size: 26px;
+            margin-bottom: 3px;
+            @media #{$lg}{
+                font-size: 20px;
+            }
+        }
+        .team-designation{
+            color: var(--rs-title-primary);
+            font-size: 16px;
+        }
+    }
+    &-two{
+        overflow-x: clip;
+        .team-wrapper{
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 30px;
+            @media #{$md}{
+               grid-template-columns: repeat(2,1fr); 
+            }
+            @media #{$sm}{
+               grid-template-columns: repeat(1,1fr); 
+            }
+        }
+        .team-item{
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            &:hover{
+                .team-content{
+                    transform: translate(-50%,-35px);
+                    opacity: 1;
+                    visibility: visible;
+                }
+                 .team-thumb{
+                    img{
+                        transform: scale(1.1);
+                    }
+                }
+            }
+        }
+        .team-content{
+            width: 100%;
+            position: absolute;
+            bottom: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+            padding: 0 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            @media #{$laptop}{
+                padding: 0 50px;
+            }
+            @media #{$xl}{
+                padding: 0 30px;
+            }
+        }
+        .team-content-inner{
+            background: var(--rs-theme-primary);
+            padding: 15px 20px 15px 25px;
+            border-radius: 10px;
+            @media #{$lg}{
+                padding: 15px 20px 15px 20px;
+            }
+        }
+        .team-thumb{
+            overflow: hidden;
+            border-radius: 10px;
+            img{
+                width: 100%;
+                transition: all .7s ease;
+            }
+        }
+        .team-title{
+            font-size: 26px;
+            margin-bottom: 3px;
+            @media #{$lg}{
+                font-size: 20px;
+            }
+        }
+        .team-designation{
+            color: var(--rs-title-primary);
+            font-size: 16px;
+        }
+    }
+    &-three{
+        overflow-x: clip;
+        position: relative;
+        .team-bg-thumb{
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-repeat: no-repeat;
+            background-size: cover;
+            z-index: -1;
+        }
+        .team-wrapper{
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 30px;
+            @media #{$lg}{
+               grid-template-columns: repeat(3,1fr); 
+            }
+            @media #{$md}{
+               grid-template-columns: repeat(2,1fr); 
+            }
+            @media #{$sm}{
+               grid-template-columns: repeat(1,1fr); 
+            }
+        }
+        .team-item{
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            &:hover{
+                .team-content{
+                    transform: translate(-50%,-35px);
+                    opacity: 1;
+                    visibility: visible;
+                }
+                .team-thumb{
+                    img{
+                        transform: scale(1.1);
+                    }
+                }
+            }
+        }
+        .team-content{
+            width: 100%;
+            position: absolute;
+            bottom: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+            padding: 0 20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .team-content-inner{
+            background: var(--rs-theme-primary);
+            padding: 15px 20px 15px 25px;
+            border-radius: 10px;
+            @media #{$lg}{
+                padding: 15px 20px 15px 20px;
+            }
+        }
+        .team-thumb{
+            overflow: hidden;
+            border-radius: 5px;
+            img{
+                width: 100%;
+                transition: all .7s ease;
+            }
+        }
+        .team-title{
+            font-size: 26px;
+            margin-bottom: 3px;
+            @media #{$xl}{
+                font-size: 22px;
+            }
+            @media #{$lg}{
+                font-size: 20px;
+            }
+        }
+        .team-designation{
+            color: var(--rs-title-primary);
+            font-size: 16px;
+        }
+        .team-btn{
+            display: flex;
+            justify-content: end;
+            @media #{$md}{
+                justify-content: start;
+            }
+        }
+    }
+    &-details{
+        .team-details-shape{
+            position: absolute;
+            right: 60px;
+            bottom: 60px;
+            animation: rotate-infinite 30s infinite linear;
+            @media #{$lg}{
+                width: 90px;
+                right: 40px;
+                bottom: 40px;
+            }
+            @media #{$mobile}{
+                display: none;
+            }
+        }
+        .team-details-wrapper {
+            padding: 60px;
+            background: var(--rs-theme-secondary);
+            border: 1px solid rgba(3, 78, 255, 0.14);
+            display: grid;
+            grid-template-columns: 450px auto;
+            gap: 30px 70px;
+            border-radius: 20px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            @media #{$laptop}{
+                padding: 30px;
+                gap: 30px 30px;
+            }
+            @media #{$lg}{
+                align-items: start;
+                grid-template-columns: 400px auto;
+            }
+            @media #{$md}{
+                grid-template-columns: auto;
+            }
+            @media #{$mobile}{
+                padding: 25px;
+            }
+        }
+        .team-details-thumb{
+            @media #{$lg}{
+                position: sticky;
+                top: 110px;
+            }
+            @media #{$md}{
+                position: relative;
+                top: unset;
+            }
+            img{
+                width: 100%;
+                border-radius: 10px;
+            }
+        }
+        .team-details-designation{
+            font-weight: 500;
+            color: var(--rs-theme-primary);
+            font-size: 18px;
+            margin-top: 20px;
+            display: inline-block;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+        .team-details-info-wrapper {
+            margin-top: 55px;
+            margin-bottom: 45px;
+        }
+        .team-details-info-item{
+            display: grid;
+            grid-template-columns: 140px auto;
+            align-items: center;
+            @media #{$mobile}{
+                grid-template-columns: 1fr 1fr;
+            }
+            &:not(:last-child){
+                margin-bottom: 10px;
+            }
+        }
+       .team-details-info-title{
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--rs-white);
+                @media #{$mobile}{
+                    font-size: 16px;
+            }
+       } 
+       .team-details-info-content{
+            @media #{$mobile}{
+                font-size: 16px;
+            }
+            a{
+                &:hover{
+                    color: var(--rs-theme-primary);
+                }
+            }
+       }
+       .team-details-social{
+            margin-top: 30px;
+            a{
+                border-color: #BEBEBE5C;
+                color: #BEBEBE;
+                &:hover{
+                    background: var(--rs-theme-primary);
+                    color: var(--rs-theme-secondary);
+                    border-color: var(--rs-theme-primary);
+                }
+            }
+       }
+       .team-details-title {
+            font-size: 60px;
+            color: var(--rs-white);
+            @media #{$laptop}{
+                font-size: 50px;
+            }
+            @media #{$lg}{
+                font-size: 40px;
+            }
+            @media #{$md}{
+                font-size: 35px;
+            }
+            @media #{$sm}{
+                font-size: 30px;
+            }
+        }
+        .team-details-description {
+	        color: #BEBEBE;
+            max-width: 617px;
+            margin-bottom: 0;
+        }
+        .team-details-info-content {
+	        color: #BEBEBE;
+        }
+    }
+}

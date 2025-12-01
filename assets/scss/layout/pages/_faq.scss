@@ -1,0 +1,88 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  4.9 FAq css
+/*----------------------------------------*/
+
+.rs-faq {
+    &-one {
+        .faq-thumb{
+            max-width: 480px;
+            overflow: hidden;
+            visibility: hidden;
+            @media #{$laptop}{
+                position: sticky;
+                top: 110px;
+            }
+            @media #{$md}{
+                position: relative;
+                top: unset;
+                max-width: 100%;
+            }
+            img{
+                width: 100%;
+                border-radius: 20px;
+                transition: unset;
+
+            }
+        }
+    }
+    &-two {
+        overflow-x: clip;
+        .faq-thumb{
+            max-width: 580px;
+            overflow: hidden;
+            visibility: hidden;
+            @media #{$laptop}{
+                position: sticky;
+                top: 110px;
+            }
+            @media #{$md}{
+                position: relative;
+                top: unset;
+                max-width: 100%;
+            }
+            img{
+                width: 100%;
+                border-radius: 20px;
+                transition: unset;
+
+            }
+        }
+        .faq-content-wrapper{
+            margin-inline-end: 10px;
+        }
+    }
+    &-three{
+        overflow-x: clip;
+        .faq-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 576px;
+            gap: 30px;
+            align-items: center;
+            @media #{$lg}{
+               grid-template-columns: 1fr 450px;
+               align-items: start; 
+            }
+            @media #{$md}{
+               grid-template-columns: 1fr;
+            }
+        }
+        .faq-thumb{
+            overflow: hidden;
+            visibility: hidden;
+            @media #{$lg}{
+                position: sticky;
+                top: 110px;
+            }
+            @media #{$md}{
+                position: relative;
+                top: unset;
+            }
+            img{
+                width: 100%;
+                transition: unset;
+            }
+        }
+    }
+}

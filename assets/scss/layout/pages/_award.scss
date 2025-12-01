@@ -1,0 +1,130 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  4.3 award css
+/*----------------------------------------*/
+
+.rs-award {
+    &-one {
+        overflow-x: clip;
+        position: relative;
+        z-index: 2;
+        .award-shape{
+            position: absolute;
+            inset-inline-end: 300px;
+            top: 170px;
+            @media #{$laptop}{
+                inset-inline-end: 100px;
+            }
+            @media #{$md}{
+                display: none;
+            }
+        }
+        .section-title{
+            &.has-padding{
+                padding-inline-start: 180px;
+                @media #{$lg}{
+                    padding-inline-start: 100px;
+                }
+                @media #{$md}{
+                    padding-inline-start: 0px;
+                }
+            }
+        }
+        .award-wrapper {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 30px;
+            @media #{$sm}{
+                grid-template-columns: repeat(1,1fr); 
+            }
+        }
+        .award-item {
+            a{
+                padding: 40px 30px 40px 30px;
+                background: var(--rs-bg-secondary);
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                position: relative;
+                flex-wrap: wrap;
+                gap: 15px;
+                transition: all .5s ease;
+                @media #{$laptop}{
+                    padding: 30px 30px 30px 30px;
+                }
+                &:hover{
+                    background: var(--rs-theme-secondary);
+                    .award-thumb{
+                        opacity: 1;
+                        visibility: visible;
+                    }
+                    .award-title{
+                        color: var(--rs-white);
+                    }
+                    .award-description{
+                        color: var(--rs-white);
+                    }
+                }
+            }
+        }
+        .award-title{
+            display: inline;
+            background-image: linear-gradient(to right, currentColor 0, currentColor 100%);
+            background-position: 0 90%;
+            background-repeat: no-repeat;
+            background-size: 0 2px;
+            -webkit-transition: all 0.3s, background-size 0.8s;
+            transition: all 0.3s, background-size 0.8s;
+            padding: 0 0 3px 0;
+            &:hover{
+ 			 background-size: 100% 2px;
+			}
+
+        }
+        .award-thumb {
+            position: absolute;
+            inset-inline-start: 330px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease 0s;
+            top: -10px;
+            z-index: 1;
+            @media #{$laptop}{
+                inset-inline-start: 300px;
+            }
+            @media #{$lg}{
+                inset-inline-start: 230px;
+            }
+            @media #{$md}{
+                inset-inline-start: 130px;
+            }
+            @media #{$sm}{
+                inset-inline-start: 250px;
+            }
+            @media #{$mobile}{
+                inset-inline-start: 150px;
+            }
+            img {
+                width: 280px;
+                @media #{$laptop}{
+                    width: 100%;
+                }
+            }
+        }
+        &.has-bg-primary{
+            .award-item {
+                a{
+                    background: var(--rs-bg-primary);
+                    border-radius: 10px;
+                    &:hover{
+                    background: var(--rs-theme-secondary);
+                    }
+                }
+            }
+            .award-shape{
+                top: 130px;
+            }
+        }
+    }
+}

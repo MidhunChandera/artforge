@@ -1,0 +1,199 @@
+@use '../../utils' as *;
+/*----------------------------------------*/
+/*  3.1.3 banner Style 3
+/*----------------------------------------*/
+
+.rs-banner{
+    &-three{
+        position: relative;
+        z-index: 1;
+        overflow-x: clip;
+        padding-top: 200px;
+        padding-bottom: 180px;
+        @media #{$lg}{
+            padding-top: 160px;
+            padding-bottom: 120px;
+        }
+        @media #{$md}{
+            padding-top: 130px;
+            padding-bottom: 80px;
+        }
+        .banner-bg-thumb{
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-position: top left;
+            background-repeat: no-repeat;
+            background-size: cover;
+            z-index: -1;
+        }
+        .banner-wrapper {
+            display: grid;
+            grid-template-columns: 650px auto;
+            gap: 30px 120px;
+            @media #{$laptop}{
+                gap: 30px 30px;
+            }
+            @media #{$xl}{
+                grid-template-columns: 600px auto;
+            }
+            @media #{$lg}{
+                grid-template-columns: 500px auto;
+            }
+            @media #{$md}{
+                grid-template-columns: auto;
+            }
+        }
+        .banner-title{
+            font-size: 100px;
+            letter-spacing: -3px;
+            font-weight: 600;
+            @media #{$laptop}{
+                font-size: 90px;
+            }
+            @media #{$xl}{
+                font-size: 80px;
+            }
+            @media #{$lg}{
+                font-size: 70px;
+            }
+            @media #{$md}{
+                font-size: 60px;
+            }
+            @media #{$sm}{
+                font-size: 50px;
+                letter-spacing: 0;
+                line-height: 1.2;
+            }
+            @media #{$xs}{
+                font-size: 40px;
+            }
+        }
+        .banner-content{
+            padding-top: 55px;
+            @media #{$xl}{
+                padding-top: 0;
+            }
+        }
+        .banner-description{
+            font-size: 20px;
+            margin-top: 25px;
+            margin-bottom: 40px;
+            @media #{$xs}{
+                font-size: 18px;
+            }
+        }
+        .banner-thumb{
+            max-width: 515px;
+            @media #{$md}{
+                max-width: 100%;
+            }
+            img{
+                width: 100%;
+            }
+        }
+        .banner-meta{
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 65px;
+            @media #{$md}{
+                margin-top: 40px;
+            }
+            @media #{$xs}{
+                flex-wrap: wrap;
+            }
+            .meta-title{
+                font-size: 20px;
+                font-weight: 500;
+                color: var(--rs-title-primary);
+                max-width: 300px;
+                @media #{$lg}{
+                    font-size: 18px;
+                }
+            }
+        }
+        .banner-meta-thumb {
+	        flex: 0 0 auto;
+        }
+        .has-anim{
+        animation: rs-scale-three 1s alternate infinite;
+        -webkit-animation: rs-scale-three 1s alternate infinite;
+        animation-duration: 3s;
+        }
+        .banner-shape{
+            &-one{
+                position: absolute;
+                inset-inline-start: 70px;
+                top: 290px;
+                @media #{$desktop}{
+                    display: none;
+                }
+            }
+            &-two{
+                position: absolute;
+                top: 410px;
+                inset-inline-start: 70px;
+                width: 70px;
+                 @media #{$desktop}{
+                    inset-inline-start: 20px;
+                }
+                 @media #{$xl}{
+                    display: none;
+                }
+            }
+            &-three{
+                position: absolute;
+                width: 115px;
+                top: 145px;
+                inset-inline-start: 48%;
+                @media #{$md}{
+                    display: none;
+                }
+            }
+            &-four{
+                position: absolute;
+                bottom: 180px;
+                left: 48%;
+                @media #{$laptop}{
+                    left: 50%;
+                }
+                @media #{$xl}{
+                    display: none;
+                }
+            }
+            &-five{
+                position: absolute;
+                width: 77px;
+                bottom: 100px;
+                left: 45%;
+                @media #{$lg}{
+                    display: none;
+                }
+
+            }
+            &-six{
+                position: absolute;
+                inset-inline-end: 155px;
+                bottom: 130px;
+                @media #{$xl}{
+                    display: none;
+                }
+            }
+            &-seven{
+                position: absolute;
+                width: 115px;
+                inset-inline-end: 370px;
+                bottom: 60px;
+                @media #{$laptop}{
+                    inset-inline-end: 300px;
+                }
+                @media #{$md}{
+                    display: none;
+                }
+            }
+        } 
+    }
+}

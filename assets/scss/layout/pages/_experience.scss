@@ -1,0 +1,128 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  4.7 experience css
+/*----------------------------------------*/
+
+.rs-experience {
+    &-one {
+        .experience-wrapper{
+            display: grid;
+            grid-template-columns: 755px auto;
+            gap: 30px 90px;
+            align-items: center;
+            @media #{$desktop}{
+                gap: 30px 30px;
+            }
+            @media #{$laptop}{
+                grid-template-columns: 600px auto;
+                align-items: start;
+            }
+            @media #{$lg}{
+                grid-template-columns: auto auto;
+            }
+            @media #{$md}{
+                grid-template-columns: auto;
+            }
+        }
+        .experience-content-wrapper{
+            margin-inline-end: 20px;
+            @media #{$laptop}{
+                margin-inline-end: 0px;
+            }
+            .experience-description{
+                margin-top: 20px;
+                margin-bottom: 40px;
+            }
+        }
+        .experience-counter {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            flex-wrap: wrap;
+            padding-top: 30px;
+            padding-bottom: 30px;
+            padding-inline-start: 40px;
+            padding-inline-end: 40px;
+            background: var(--rs-theme-secondary);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            @media #{$md}{
+                padding-inline-start: 30px;
+                padding-inline-end: 30px;
+            }
+        }
+        .experience-title{
+            font-size: 30px;
+            @media #{$md}{
+                font-size: 26px;
+            }
+        }
+        .counter-number-wrapper {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            margin-bottom: 10px;
+        }
+        .counter-number,
+        .suffix {
+            font-size: 36px;
+            font-weight: 600;
+            color: var(--rs-theme-primary);
+            line-height: 0.9;
+        }
+        .counter-title {
+            display: block;
+            color: #FFFFFFD4;
+            font-weight: 400;
+            font-size: 18px;
+            @media #{$laptop}{
+                font-size: 16px;
+            }
+            @media #{$sm}{
+                font-size: 18px;
+            }
+        }
+        .experience-progress-wrapper {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            align-items: center;
+            gap: 35px 60px;
+                @media #{$lg}{
+                    gap: 30px 30px;
+                    grid-template-columns: repeat(1,1fr);
+                }
+                @media #{$md}{
+                    grid-template-columns: repeat(2,1fr);
+                }
+                @media #{$sm}{
+                    grid-template-columns: repeat(1,1fr);
+                }
+        }
+        .experience-progress-item{
+            position: relative;
+            overflow: hidden;
+        }
+        .progress-title{
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .progress-number{
+            color: var(--rs-title-primary);
+            font-size: 16px;
+            font-weight: 700;
+        }
+        .progress{
+            height: 8px;
+        }
+        .progress-bar {
+            background-color: var(--rs-theme-secondary);
+        }
+        .progress-bar{
+            background-image: linear-gradient(45deg,rgba(255,255,255,.15) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.15) 50%,rgba(255,255,255,.15) 75%,transparent 75%,transparent);
+            background-size: 1rem 1rem;
+        }
+    }
+}

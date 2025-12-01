@@ -1,0 +1,328 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  4.18 slide text css
+/*----------------------------------------*/
+
+.rs-text-slide {
+    &-one {
+        padding-bottom: 28px;
+        overflow-x: clip;
+        background: var(--rs-theme-primary);
+        padding-top: 28px;
+        position: relative;
+        z-index: 1;
+        .text-slide-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+        }
+        .text-slide-inner {
+            min-width: max-content;
+            display: flex;
+            align-items: center;
+            gap: 0px 80px;
+            @media #{$md}{
+               gap: 0px 50px; 
+            }
+        }
+        .text-slide-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0px 80px;
+            @media #{$md}{
+               gap: 0px 50px; 
+            }
+        }
+        .text-slide-title {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--rs-title-primary);
+        }
+        .text-slide-thumb {
+            img {
+                width: 30px;
+            }
+        }
+        &.has-bg-purple{
+            background: var(--rs-theme-purple);
+            .text-slide-title {
+                color: var(--rs-white);
+            }
+        }
+    }
+    &-two {
+        overflow-x: clip;
+        position: relative;
+        z-index: 1;
+        padding-top: 70px;
+        padding-bottom: 70px;
+        .text-slide-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+        }
+        .text-slide-inner {
+            min-width: max-content;
+            display: flex;
+            align-items: center;
+            gap: 0px 85px;
+        }
+        .text-slide-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0px 85px;
+        }
+        .text-slide-title {
+            font-size: 150px;
+            position: relative;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--rs-white);
+            line-height: .9;
+            @media #{$laptop}{
+                font-size: 120px;
+            }
+            @media #{$xl}{
+                font-size: 100px;
+            }
+            @media #{$lg}{
+                font-size: 80px;
+            }
+            @media #{$sm}{
+                font-size: 60px;
+            }
+        }
+        .text-slide-thumb {
+            img {
+                width: 120px;
+                @media #{$laptop}{
+                    width: 100px;
+                }
+                @media #{$xl}{
+                    width: 90px;
+                }
+                @media #{$lg}{
+                    width: 70px;
+                }
+                @media #{$sm}{
+                    width: 50px;
+                }
+            }
+        }
+        &.has-stroke-text{
+            padding-top: 0px;
+            padding-bottom: 0px;
+            margin-top: -45px;
+            z-index: -1;
+            @media #{$lg}{
+                margin-top: 0;
+            }
+            @media #{$md}{
+                margin-top: 50px;
+            }
+            .text-slide-title{
+                font-size: 120px;
+                color: #EB003D00;
+                -webkit-text-stroke-width: 1px;
+                stroke-width: 1px;
+                -webkit-text-stroke-color: #E9E7FC;
+                stroke: #E9E7FC;
+                text-transform: uppercase;
+                font-weight: 800;
+                @media #{$lg}{
+                    font-size: 100px;
+                }
+                @media #{$md}{
+                    font-size: 90px;
+                }
+                @media #{$sm}{
+                    font-size: 80px;
+                }
+                @media #{$xs}{
+                    font-size: 70px;
+                }
+            }
+            .text-slide-inner{
+              gap: 0px 35px;  
+            }
+        }
+        &.has-bg-black{
+            &::before{
+                position: absolute;
+                content: "";
+                width: 100%;
+                height: calc(100% + 260px);
+                background: var(--rs-theme-secondary);
+                top: 0;
+                left: 0;
+            }
+        }
+    }
+    &-three {
+        overflow-x: clip;
+        position: relative;
+        z-index: 1;
+        padding-top: 240px;
+        perspective: 1000px;
+        @media #{$laptop}{
+            padding-top: 220px;
+        }
+        @media #{$xl}{
+            padding-top: 200px;
+        }
+        @media #{$lg}{
+            padding-top: 170px;
+        }
+        @media #{$md}{
+            padding-top: 140px;
+        }
+        @media #{$sm}{
+            padding-top: 125px;
+        }
+        @media #{$xs}{
+            padding-top: 115px;
+        }
+        @media #{$mobile}{
+            padding-top: 100px;
+        }
+        .text-slide-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+            &.has-rotate-one{
+                transform:  scale(1.1) rotate(7deg);
+            }
+            &.has-rotate-two{
+                margin-top: -91px;
+                transform: scale(1.1) rotate(-7deg);
+            }
+        }
+        .text-slide-content {
+            min-width: max-content;
+            display: flex;
+            align-items: center;
+            gap: 0px 80px;
+            padding-top: 25px;
+            padding-bottom: 25px;
+
+        }
+        .text-slide-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0px 80px;
+        }
+        .text-slide-title {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--rs-title-primary);
+        }
+
+        .text-slide-thumb {
+            img {
+                width: 30px;
+            }
+        }
+        .gsap-marquee{
+                display: flex;
+                min-width: max-content;
+                will-change: transform;
+                backface-visibility: hidden;
+                border: 1px solid #666;
+                background: var(--rs-white);
+        }
+    }
+    &-four{
+        padding-bottom: 70px;
+        overflow-x: clip;
+        padding-top: 70px;
+        position: relative;
+        z-index: 1;
+        .text-slide-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+        }
+        .text-slide-inner {
+            min-width: max-content;
+            display: flex;
+            align-items: center;
+            gap: 0px 80px;
+             @media #{$lg}{
+                gap: 0 40px;
+            }
+        }
+        .text-slide-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0px 80px;
+            @media #{$lg}{
+                gap: 0 40px;
+            }
+        }
+        .text-slide-title {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--rs-title-primary);
+            font-size: 150px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            line-height: .85;
+            @media #{$laptop}{
+                font-size: 130px;
+            }
+            @media #{$xl}{
+                font-size: 110px;
+            }
+            @media #{$lg}{
+                font-size: 100px;
+            }
+            @media #{$md}{
+                font-size: 90px;
+            }
+            @media #{$sm}{
+                font-size: 80px;
+            }
+            @media #{$xs}{
+                font-size: 70px;
+            }
+        }
+        .text-slide-thumb {
+            img {
+                width: 120px;
+                @media #{$xl}{
+                    width: 90px;
+                }
+                @media #{$lg}{
+                    width: 80px;
+                }
+                @media #{$md}{
+                    width: 70px;
+                }
+                @media #{$sm}{
+                    width: 60px;
+                }
+                @media #{$xs}{
+                    width: 50px;
+                }
+            }
+        }
+    }
+}

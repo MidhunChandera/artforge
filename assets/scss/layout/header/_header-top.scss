@@ -1,0 +1,205 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  3.4.3 Header Top Style
+/*----------------------------------------*/
+
+.rs-header-top {
+    &.rs-header-top-one {
+        padding-inline-start: 130px;
+        padding-inline-end: 130px;
+        padding-bottom: 12px;
+        padding-top: 12px;
+        background: var(--rs-secondary);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        @media #{$laptop}{
+            padding-inline-end: 15px;
+            padding-inline-start: 15px;
+        }
+        @media #{$lg} {
+            gap: 10px 30px;
+        }
+        @media #{$md}{
+            justify-content: center;
+        }
+        &.is-large-space{
+            padding-inline-start: 295px;
+            padding-inline-end: 295px;
+            @media #{$large_laptop}{
+                padding-inline-start: 160px;
+                padding-inline-end: 160px;
+            } 
+            @media #{$xl}{
+                padding-inline-start: 15px;
+                padding-inline-end: 15px;
+            } 
+        }
+        &.is-bg-orange{
+            background-image: linear-gradient(298deg, var(--rs-blue) 37%, var(--rs-orange) 0%);
+        }
+        .header-top-wrapper {
+            display: flex;
+            align-items: center;
+            @media #{$lg} {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            @media #{$mobile} {
+              gap: 10px 20px;
+            }
+        }
+        .header-top-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            &:not(:last-child){
+                height: 15px;
+                border-inline-end: 1px solid rgba(255, 255, 255, 0.21);
+                padding-inline-end: 30px;
+                margin-inline-end: 30px;
+                     @media #{$mobile}{
+                    height: unset;
+                    border-inline-end: 0;
+                    padding-inline-end: 0px;
+                    margin-inline-end: 0px;
+                }
+            }
+            h6 {
+                font-size: 15px;
+                font-weight: 400;
+                color: var(--rs-white);
+                a {
+                    &:hover {
+                        color: rgba(255, 255, 255, 0.72);
+                    }
+                }
+            }
+        }
+        .header-top-icon{
+            line-height: 0;
+            svg{
+                width: 18px;
+                height: 18px;
+                path{
+                    fill: var(--rs-white);
+                }
+            }
+        }
+        .header-top-social {
+            display: flex;
+            gap: 24px;
+            a{
+                color: var(--rs-white);
+                font-size: 14px;
+                &:hover {
+                    color: rgba(255, 255, 255, 0.72);
+                }
+            }
+        }
+    }
+    &.rs-header-top-two {
+        padding-inline-start: 30px;
+        padding-inline-end: 50px;
+        padding-bottom: 12px;
+        padding-top: 12px;
+        background: var(--rs-dark-blue);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-inline-start: 310px;
+        border-radius: 0px 0px 0px 10px;
+        @media #{$xl}{
+            padding-inline-end: 15px;
+            padding-inline-start: 15px;
+        }
+        @media #{$lg} {
+            margin-inline-start: 0px;
+            border-radius: 0px;
+            gap: 10px 30px;
+        }
+        @media #{$md}{
+            justify-content: center;
+        }
+        .header-top-wrapper {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 0px;
+            @media #{$mobile}{
+            gap: 10px 20px;
+            }
+        }
+        .header-top-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            h6 {
+                font-size: 15px;
+                font-weight: 400;
+                color: var(--rs-white);
+                a {
+                    &:hover {
+                        color: var(--rs-primary);
+                    }
+                }
+            }
+        }
+        .header-top-icon{
+            line-height: 0;
+            svg{
+                width: 18px;
+                height: 18px;
+                path{
+                    fill: var(--rs-white);
+                }
+            }
+            img{
+                width: 16px;
+                height: 16px;
+            }
+        }
+        .header-top-social {
+            display: flex;
+            gap: 15px;
+            a{
+                color: var(--rs-white);
+                font-size: 14px;
+                &:hover {
+                    color: var(--rs-primary);
+                    transform: translate(0,-10%);
+                }
+            }
+        }
+        .header-top-right {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            &:not(:last-child){
+                height: 15px;
+                border-right: 1px solid rgba(255, 255, 255, 0.21);
+                padding-inline-end: 40px;
+                margin-inline-end: 40px;
+                @media #{$mobile}{
+                    height: unset;
+                    border-right: 0;
+                    padding-inline-end: 0px;
+                    margin-inline-end: 0px;
+                }
+            }
+        }
+        .header-top-left {
+            display: flex;
+            align-items: center;
+            gap: 10px 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+    }
+}

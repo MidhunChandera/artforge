@@ -1,0 +1,158 @@
+@use '../../utils' as *;
+/*----------------------------------------*/
+/*  3.1.5 Banner Style 5
+/*----------------------------------------*/
+
+.rs-banner-five{
+    background: var(--rs-theme-secondary);
+    padding-top: 90px;
+    padding-bottom: 120px;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    @media #{$lg}{
+        padding-top: 110px;
+    }
+    @media #{$md} {
+		padding-top: 70px;
+		padding-bottom: 80px;
+	}
+    .banner-thumb-one{
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+        @media #{$lg}{
+            display: none;
+        }
+    }
+    .banner-thumb-two{
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        z-index: -1;
+        @media #{$lg}{
+            display: none;
+        }
+    }
+    .banner-shape-one{
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        @media #{$laptop}{
+            left: -130px;
+        }
+        @media #{$xl}{
+            left: -210px;
+        }
+        @media #{$lg}{
+            display: none;
+        }
+    }
+    .banner-shape-two{
+        position: absolute;
+        top: -150px;
+        right: 0;
+        transform: rotate(180deg);
+        @media #{$laptop}{
+            right: -90px;
+        }
+        @media #{$lg}{
+            display: none;
+        }
+    }
+    .banner-subtitle{
+        font-size: 36px;
+        color: var(--rs-white);
+        margin-bottom: 5px;
+        display: inline-block;
+        @media #{$lg}{
+            font-size: 32px;
+        }
+        @media #{$md}{
+            font-size: 28px;
+        }
+        @media #{$sm}{
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+    }
+    .banner-title{
+        font-size: 180px;
+        font-weight: 400;
+        color: var(--rs-white);
+        text-transform: uppercase;
+        letter-spacing: -2px;
+        line-height: 1.05;
+        @media #{$laptop}{
+            font-size: 150px;
+        }
+        @media #{$xl}{
+            font-size: 130px;
+        }
+        @media #{$lg}{
+            font-size: 110px;
+        }
+        @media #{$md}{
+            font-size: 90px;
+        }
+        @media #{$sm}{
+            font-size: 70px;
+        }
+        @media #{$xs}{
+            font-size: 50px;
+        }
+    }
+    .banner-description{
+        font-size: 22px;
+        color: var(--rs-white);
+        max-width: 570px;
+        margin-top: 10px;
+        margin-bottom: 42px;
+        @media #{$sm}{
+            font-size: 20px;
+            margin-top: 20px;
+        }
+    }
+    .banner-text-wrap {
+        display: flex;
+        align-items: flex-start;
+        gap: 38px;
+        @media #{$sm}{
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+    }
+    .banner-line {
+        background: var(--rs-theme-purple);
+        width: 240px;
+        height: 10px;
+        display: inline-block;
+        margin-top: 30px;
+        @media #{$md}{
+            width: 200px;
+        }
+        @media #{$sm}{
+            width: 240px;
+            margin-top: 20px;
+        }
+   }
+   .banner-wrapper {
+        padding: 50px 0px 0px 80px;
+        background: var(--rs-theme-secondary);
+        @media #{$lg}{
+            padding: 0;
+            background: transparent;
+        }
+    }
+    .banner-content {
+	    padding-inline-start: 280px;
+        @media #{$md}{
+            padding-inline-start: 240px;
+        }
+        @media #{$sm}{
+            padding-inline-start: 0px;
+        }
+    }
+}
+

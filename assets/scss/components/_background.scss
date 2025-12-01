@@ -1,0 +1,18 @@
+@use "../utils" as *;
+
+/*----------------------------------------*/
+/*  2.3 Background
+/*----------------------------------------*/
+
+
+.primary-bg {
+    background-color: var(--rs-bg-primary);
+}
+
+.black-bg{
+    background: var(--rs-theme-secondary);
+}
+
+.blue-bg{
+    background: var(--rs-blue);
+}

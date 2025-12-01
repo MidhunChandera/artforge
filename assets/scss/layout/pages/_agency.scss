@@ -1,0 +1,51 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  4.2 Agency css
+/*----------------------------------------*/
+
+
+.rs-agency-one {
+    overflow-x: clip;
+    .agency-cta-content {
+        background: #F0F5DA;
+        padding: 30px 30px 30px 30px;
+        border-radius: 10px 10px 10px 10px;
+        text-align: center;
+    }
+    .agency-cta-description{
+        font-size: 20px;
+        font-weight: 500;
+        color: var(--rs-title-primary);
+
+    }
+    .agency-cta-thumb {
+	    margin-bottom: 15px;
+    }
+    .agency-cta-wrapper {
+        display: grid;
+        grid-template-columns: 295px auto;
+        gap: 30px 40px;
+        @media #{$lg}{
+            grid-template-columns: 230px auto;
+            gap: 30px 30px;
+        }
+        @media #{$mobile}{
+            grid-template-columns: auto;
+        }
+    }
+    .section-description {
+        margin-top: 20px;
+        margin-bottom: 50px;
+    }
+    .agency-thumb{
+        @media #{$laptop}{
+            position: sticky;
+            top: 110px;
+        }
+        img{
+            width: 100%;
+            border-radius: 20px;
+        }
+    }
+}

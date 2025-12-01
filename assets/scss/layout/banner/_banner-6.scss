@@ -1,0 +1,107 @@
+@use '../../utils' as *;
+/*----------------------------------------*/
+/*  3.1.6 Banner Style 6
+/*----------------------------------------*/
+
+.rs-banner{
+    &-six{
+        padding-top: 180px;
+        position: relative;
+        z-index: 1;
+        overflow-x: clip;
+        @media #{$laptop}{
+            padding-top: 170px;
+        }
+        @media #{$lg}{
+            padding-top: 150px;
+        }
+        @media #{$md}{
+            padding-top: 130px;
+        }
+        .banner-shape {
+            position: absolute;
+            inset-inline-start: 53%;
+            top: 235px;
+            @media #{$laptop}{
+                display: none;
+            }
+        }
+        .banner-wrapper{
+            display: grid;
+            grid-template-columns: 630px 440px;
+            gap: 30px;
+            margin-bottom: 75px;
+            justify-content: space-between;
+            @media #{$laptop}{
+                grid-template-columns: 580px 440px;
+            }
+            @media #{$xl}{
+                grid-template-columns: 540px 440px;
+            }
+            @media #{$lg}{
+                grid-template-columns: 500px auto;
+            }
+            @media #{$md}{
+                grid-template-columns: auto;
+            }
+        }
+        .banner-title{
+            font-size: 70px;
+            line-height: 1.14;
+            text-decoration: underline;
+            font-weight: 600;
+            @media #{$laptop}{
+                font-size: 65px;
+            }
+            @media #{$xl}{
+                font-size: 60px;
+            }
+            @media #{$lg}{
+                font-size: 55px;
+            }
+            @media #{$md}{
+                font-size: 50px;
+            }
+            @media #{$sm}{
+                font-size: 45px;
+            }
+            @media #{$xs}{
+                font-size: 40px;
+            }
+        }
+        .banner-description{
+            font-size: 22px;
+            line-height: 34px;
+            margin-bottom: 40px;
+            @media #{$lg}{
+                font-size: 20px;
+            }
+        }
+        .banner-bg-thumb{
+            height: 850px;
+            width: 100%;
+            background-size: cover;
+            @media #{$desktop}{
+                height: 750px;
+            }
+            @media #{$laptop}{
+                height: 700px;
+            }
+            @media #{$xl}{
+                height: 600px;
+            }
+            @media #{$lg}{
+                height: 500px;
+            }
+            @media #{$md}{
+                height: 400px;
+            }
+            @media #{$sm}{
+                height: 300px;
+            }
+            @media #{$xs}{
+                height: 250px;
+            }
+        }
+    }
+}

@@ -1,0 +1,458 @@
+@use "../utils" as *;
+
+/*----------------------------------------*/
+/*  2. 9 counter
+/*----------------------------------------*/
+
+.rs-counter {
+    &-one {
+        position: relative;
+        z-index: 1;
+        .counter-wrapper {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 30px 75px;
+            @media #{$xl}{
+                gap: 30px 30px;
+            }
+            @media #{$md}{
+                grid-template-columns: repeat(3,1fr);
+            }
+            @media #{$sm}{
+                grid-template-columns: repeat(2,1fr);
+            }
+            @media #{$mobile}{
+                grid-template-columns: repeat(1,1fr);
+            }
+        }
+        .counter-number,
+        .suffix {
+            font-size: 70px;
+            position: relative;
+            font-weight: 500;
+            line-height: .8;
+            color: var(--rs-title-primary);
+            @media #{$xl}{
+                font-size: 60px;
+            }
+            @media #{$lg}{
+                font-size: 50px;
+            }
+        }
+        .counter-number-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            background: var(--rs-bg-primary);
+            border-radius: 70px;
+            padding: 0px 17px 0px 17px;
+            height: 100px;
+            width: 100%;
+        }
+        .counter-title {
+            font-size: 22px;
+            font-weight: 500;
+            @media #{$lg}{
+                font-size: 20px;
+            }
+            @media #{$mobile}{
+                font-size: 18px;
+            }
+        }
+        .counter-item {
+            text-align: center;
+        }
+    }
+    &-two {
+        position: relative;
+        z-index: 1;
+        overflow-x: clip;
+        .counter-shape{
+            position: absolute;
+            top: 0;
+            inset-inline-start: 0;
+            @media #{$laptop}{
+                display: none;
+            }
+        }
+        .counter-wrapper{
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            border-radius: 100px;
+            padding: 60px;
+            background: var(--rs-bg-purple);
+            gap: 30px;
+            @media #{$xl}{
+                padding: 40px;
+            }
+            @media #{$md}{
+                grid-template-columns: repeat(3, 1fr);
+            }
+            @media #{$sm}{
+                grid-template-columns: repeat(2, 1fr);
+            }
+            @media #{$xs}{
+                grid-template-columns: repeat(1, 1fr);
+            }
+        }
+        .counter-number,
+        .suffix {
+            font-size: 46px;
+            position: relative;
+            line-height: .8;
+            color: var(--rs-theme-purple-light);
+            font-weight: 700;
+            @media #{$lg}{
+                font-size: 40px;
+            }
+        }
+        .counter-number-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+        .counter-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--rs-title-secondary);
+            @media #{$lg}{
+                font-size: 18px;
+            }
+        }
+        .counter-item {
+            text-align: center;
+            position: relative;
+            @media #{$xs}{
+                &::before{
+                    display: none;
+                }
+            }
+            &:not(:last-child){
+                &::before{
+                    position: absolute;
+                    content: "";
+                    width: 1px;
+                    height: 100%;
+                    background: #D8D8E3;
+                    inset-inline-end: -20px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                }
+            }
+            &:nth-child(2){
+                @media #{$sm}{
+                    &::before{
+                    display: none;
+                    }
+                }
+            }
+            &:nth-child(3){
+                @media #{$md}{
+                    &::before{
+                    display: none;
+                    }
+                }
+                @media #{$sm}{
+                    &::before{
+                    display: block;
+                    }
+                }
+                @media #{$xs}{
+                    &::before{
+                    display: none;
+                    }
+                }
+            }
+        }
+    }
+    &-three {
+        position: relative;
+        z-index: 1;
+        overflow-x: clip;
+        .counter-wrapper{
+            position: relative;
+            z-index: 1;
+        }
+        .counter-item-wrapper{
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            border-radius: 30px;
+            padding: 60px;
+            position: relative;
+            gap: 30px;
+            @media #{$xl}{
+                padding: 40px;
+            }
+            @media #{$lg}{
+                padding: 30px;
+            }
+            @media #{$md}{
+                grid-template-columns: repeat(3,1fr);
+            }
+            @media #{$sm}{
+                grid-template-columns: repeat(2,1fr);
+            }
+            @media #{$xs}{
+                grid-template-columns: repeat(1,1fr);
+            }
+        }
+        .counter-bg-thumb{
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-position: top center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            border-radius: 30px;
+            z-index: -1;
+        }
+        .counter-number,
+        .suffix {
+            font-size: 70px;
+            position: relative;
+            line-height: .8;
+            color: var(--rs-theme-primary);
+            font-weight: 500;
+            @media #{$lg}{
+                font-size: 40px;
+            }
+        }
+        .counter-number-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            @media #{$lg}{
+                margin-bottom: 20px;
+            }
+        }
+        .counter-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--rs-white);
+            line-height: 30px;
+            @media #{$lg}{
+                font-size: 18px;
+            }
+        }
+        .counter-item {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            &:not(:last-child){
+                &::before{
+                    position: absolute;
+                    content: "";
+                    width: 1px;
+                    height: 100%;
+                    background: rgba(221, 221, 221, 0.12);
+                    inset-inline-end: 0px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                }
+            }
+            &:first-child{
+                &::before{
+                    inset-inline-end: -20px;
+                }
+                @media #{$sm}{
+                    &::before{
+                        display: none;
+                    } 
+                }
+            }
+            &:nth-child(2){
+                &::before{
+                    inset-inline-end: -20px;
+                }
+                @media #{$sm}{
+                    &::before{
+                        display: none;
+                    } 
+                }
+            }
+            &:nth-child(3){
+                &::before{
+                    inset-inline-end: -15px;
+                }
+                @media #{$md}{
+                    &::before{
+                        display: none;
+                    } 
+                }
+            }
+        }
+    }
+    &-four{
+        position: relative;
+        overflow: hidden;
+        margin-top: -300px;
+        padding-top: 390px;
+        padding-bottom: 100px;
+        @media #{$lg}{
+            margin-top: -235px;
+            padding-top: 310px;
+            padding-bottom: 80px;
+        }
+        @media #{$sm}{
+            margin-top: 0px;
+        }
+        &::before{
+            position: absolute;
+            content: "";
+            width: 100%;
+            height: 100%;
+            background: var(--rs-bg-secondary);
+            top: 0;
+            inset-inline-start: 300px;
+            z-index: -1;
+            @media #{$desktop}{
+                inset-inline-start: 0;
+            }
+        }
+        &.has-bg-primary{
+            &::before{
+                background: var(--rs-bg-primary);
+                border-radius: 0px 0 0 20px;
+            }
+            .counter-item{
+                &:not(:last-child){
+                    border-color: #E7EAD5;
+                }
+            }
+        }
+        .counter-item{
+            text-align: center;
+            position: relative;
+            &:not(:last-child){
+                &::before{
+                position: absolute;
+                content: "";
+                right: 0;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 1px;
+                height: 100%;
+                background-color: #E9EAE6;
+                    @media #{$sm}{
+                        display: none;
+                    }
+                }
+            }
+            &:nth-child(1){
+                &::before{
+                    right: -20px;
+                }
+            }
+            &:nth-child(2){
+                &::before{
+                    right: -20px;
+                }
+            }
+            &:nth-child(3){
+                 &::before{
+                    right: -20px;
+                    @media #{$md}{
+                        display: none;
+                    }
+                }
+            }
+        }
+        .counter-wrapper {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 30px;
+            @media #{$md}{
+                grid-template-columns: repeat(3,1fr);
+            }
+            @media #{$sm}{
+                grid-template-columns: repeat(2,1fr);
+            }
+            @media #{$mobile}{
+                grid-template-columns: repeat(1,1fr);
+            }
+        }
+        .counter-number,
+        .suffix {
+            font-size: 70px;
+            position: relative;
+            font-weight: 500;
+            line-height: .8;
+            color: var(--rs-title-primary);
+            @media #{$xl}{
+                font-size: 60px;
+            }
+            @media #{$lg}{
+                font-size: 50px;
+            }
+        }
+        .counter-number-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        .counter-title{
+            font-size: 22px;
+            font-weight: 600;
+            @media #{$lg}{
+                font-size: 20px;
+            }
+        }
+    }
+    &-five{
+        position: relative;
+        overflow: hidden;
+        .counter-item{
+            text-align: center;
+            position: relative;
+        }
+        .counter-wrapper {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 30px;
+            @media #{$md}{
+                grid-template-columns: repeat(3,1fr);
+            }
+            @media #{$sm}{
+                grid-template-columns: repeat(2,1fr);
+            }
+            @media #{$mobile}{
+                grid-template-columns: repeat(1,1fr);
+            }
+        }
+        .counter-number,
+        .suffix {
+            font-size: 70px;
+            position: relative;
+            font-weight: 500;
+            line-height: .8;
+            color: var(--rs-title-primary);
+            @media #{$xl}{
+                font-size: 60px;
+            }
+            @media #{$lg}{
+                font-size: 50px;
+            }
+        }
+        .counter-number-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        .counter-title{
+            font-size: 22px;
+            font-weight: 600;
+            @media #{$lg}{
+                font-size: 20px;
+            }
+        }
+    }
+}

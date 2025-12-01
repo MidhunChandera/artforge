@@ -1,0 +1,178 @@
+@use '../../utils' as *;
+/*----------------------------------------*/
+/*  3.1.2 banner Style 2
+/*----------------------------------------*/
+
+
+.rs-banner-two{
+    padding-top: 235px;
+    position: relative;
+    z-index: 1;
+    @media #{$xl}{
+        padding-top: 205px;
+    }
+    @media #{$lg}{
+        padding-top: 180px;
+    }
+    @media #{$md}{
+        padding-top: 145px;
+    }
+    .banner-subtitle{
+        font-weight: 500;
+        color: var(--rs-theme-purple-light);
+        margin-bottom: 15px;
+        display: inline-block;
+    }
+    .banner-title{
+        font-size: 75px;
+        color: var(--rs-title-secondary);
+        line-height: 1.2;
+        @media #{$laptop}{
+            font-size: 70px;
+        }
+        @media #{$lg}{
+            font-size: 55px;
+        }
+        @media #{$md}{
+            font-size: 50px;
+        }
+        @media #{$sm}{
+            font-size: 45px;
+        }
+        @media #{$xs}{
+            font-size: 40px;
+        }
+        .text-light-purple{
+            color: var(--rs-theme-purple-light);
+        }
+    }
+    .banner-description {
+        margin-top: 25px;
+        margin-bottom: 40px;
+        font-size: 20px;
+        max-width: 650px;
+        @media #{$xs}{
+            font-size: 18px;
+        }
+    }
+    .banner-content {
+	    padding-top: 80px;
+        @media #{$xl}{
+            padding-top: 0;
+        }
+    }
+    .banner-thumb-wrapper{
+        position: relative;
+        z-index: 1;
+    }
+    .banner-thumb{
+        width: 640px;
+        @media #{$laptop}{
+            width: 550px;
+        }
+        @media #{$xl}{
+            width: 500px;
+        }
+        @media #{$lg}{
+            width: 400px;
+        }
+        @media #{$md}{
+            width: 100%;
+        }
+        img{
+            width: 100%;
+        }
+    }
+
+    .banner-shape{
+        &-one{
+            position: absolute;
+            top: -40px;
+            inset-inline-start: 295px;
+            @media #{$laptop}{
+                inset-inline-start: 250px;
+            }
+            @media #{$lg}{
+                display: none;
+            }
+        }
+        &-two{
+            position: absolute;
+            top: 40px;
+            inset-inline-start: -95px;
+            @media #{$md}{
+               inset-inline-start: 0px; 
+            }
+            @media #{$xs}{
+                display: none;
+            }
+        }
+        &-three{
+            position: absolute;
+            bottom: -85px;
+            inset-inline-start: 175px;
+             @media #{$md}{
+                display: none;
+            }
+        }
+        &-four{
+            position: absolute;
+            bottom: 175px;
+            inset-inline-start: -100px;
+            @media #{$laptop}{
+                inset-inline-start: -40px;
+            }
+            @media #{$xs}{
+                display: none;
+            }
+        }
+        &-five{
+            position: absolute;
+            inset-inline-end: 110px;
+            bottom: 45px;
+            @media #{$laptop}{
+                display: none;
+            }
+        }
+        &-six{
+            position: absolute;
+            inset-inline-end: 80px;
+            top: 340px;
+            @media #{$laptop}{
+                display: none;
+            }
+        }
+        &-seven{
+            animation: scale 1s alternate infinite;
+            -webkit-animation: scale 1s alternate infinite;
+            animation-duration: 1.6s;
+            position: absolute;
+            inset-inline-start: 210px;
+            top: 180px;
+            z-index: -1;
+        }
+    }
+    .has-anim{
+        animation: rs-scale-two 1s alternate infinite;
+        -webkit-animation: rs-scale-two 1s alternate infinite;
+        animation-duration: 2.4s;
+    }
+}
+
+// image style
+.has-banner-bg{
+    position: relative;
+    z-index: 1;
+    overflow-x: clip;
+    .banner-bg-thumb{
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        background-size: cover;
+        background-repeat: no-repeat;
+        z-index: -1;
+        background-position: bottom;
+    }
+}

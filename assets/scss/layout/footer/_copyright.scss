@@ -1,0 +1,105 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  3.3.1 Copyright Style
+/*----------------------------------------*/
+
+
+.rs-copyright {
+    &-one {
+        padding: 20px 0 20px;
+        position: relative;
+        z-index: 1;
+        background: #131C25;
+        .footer-copyright-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            @media #{$sm}{
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+        }
+        .footer-copyright-logo{
+            max-width: 110px;
+            margin-inline-start: 260px;
+            @media #{$laptop}{
+               margin-inline-start: 200px; 
+            }
+            @media #{$lg}{
+               margin-inline-start: 100px; 
+            }
+            @media #{$md}{
+               margin-inline-start: 50px; 
+            }
+            @media #{$sm}{
+               margin-inline-start: 0px; 
+            }
+        }
+        .footer-copyright {
+            text-align: center;
+            a {
+                color: var(--rs-theme-primary);
+                &:hover {
+                    color: var(--rs-theme-primary);
+                }
+            }
+            p {
+                color: var(--rs-white);
+            }
+        }
+        .footer-copyright-social {
+            margin-inline-start: auto;
+            @media #{$sm}{
+                margin-inline-start: unset;
+            }
+            .theme-social {
+                gap: 25px;
+            }
+        }
+        &.has-theme-light-purple{
+            background: #3F396B;
+            .footer-copyright{
+                a{
+                    color: #FD644F;
+                    &:hover{
+                        color: #FD644F;
+                    }
+                }
+            }
+        }
+        &.has-theme-purple{
+            background: #131C25;
+            .footer-copyright{
+                a{
+                    color: var(--rs-theme-purple);
+                    &:hover{
+                        color: var(--rs-theme-purple);
+                    }
+                }
+            }
+        }
+        &.has-white-bg{
+            background: transparent;
+            border-top: 1px solid #eee;
+            .footer-copyright{
+                p{
+                    color: var(--rs-text-primary);
+                }
+            }
+            .theme-social{
+                a{
+                    color: #666;
+                    &:hover{
+                        color: var(--rs-theme-primary);
+                    }
+                }
+            }
+            .footer-copyright{
+                a{
+                    color: var(--rs-title-primary);
+                }
+            }
+        }
+    }
+}

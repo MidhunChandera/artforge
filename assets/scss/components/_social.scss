@@ -1,0 +1,116 @@
+@use "../utils" as *;
+
+/*----------------------------------------*/
+/*  2.24 social
+/*----------------------------------------*/
+
+.theme-social {
+    display: inline-flex;
+    gap: 12px;
+    a {
+        color: var(--rs-white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 35px;
+        height: 35px;
+        font-size: 18px;
+        background-color: var(--rs-theme-primary);
+        transition: .3s;
+        border-radius: 3px;
+        will-change: transform;
+        &:hover {
+            background: var(--rs-white);
+            color: var(--rs-title-primary);
+        }
+    }
+    &.has-bg {
+        a {
+            background: #E6E6E9;
+            color: #737373;
+            &:hover {
+                background: var(--rs-theme-orange);
+                color: var(--rs-white);
+            }
+        }
+    }
+    &.has-border {
+        a {
+            border: 1px solid #D9E2DF;
+            background: transparent;
+            color: #666;
+            &:hover {
+                background: var(--rs-primary);
+                color: var(--rs-white);
+                border-color: var(--rs-primary);
+            }
+        }
+    }
+    &.has-transparent {
+        a {
+            background: transparent;
+            color: #fff;
+            width: unset;
+            height: unset;
+            &:hover {
+                color: var(--rs-theme-primary);
+            }
+        }
+    }
+    &.has-transform {
+        a {
+            &:hover {
+                transform: translate(0, -10%);
+            }
+        }
+    }
+    &.is-medium {
+        a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            &:hover {
+                transform: translate(0, -10%);
+                color: var(--rs-theme-primary);
+            }
+        }
+    }
+    &.is-primary{
+        &:hover{
+            a{
+                &:hover{
+                    background: var(--rs-primary);
+                    color: var(--rs-white);
+                }
+            }
+        }
+    }
+    &.is-white{
+        a{
+            color: var(--rs-black);
+            &:hover{
+                background: var(--rs-theme-primary);
+                color: var(--rs-black);
+            }
+        }
+    }
+    &.is-radius{
+        a{
+            border-radius: 50%;
+        }
+    }
+    &.is-light-purple{
+        a{
+            &:hover{
+                color: var(--rs-theme-purple-light);
+            }
+        }
+    }
+    &.is-purple{
+        a{
+            &:hover{
+                color: var(--rs-theme-purple);
+            }
+        }
+    }
+}

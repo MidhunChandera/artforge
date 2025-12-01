@@ -1,0 +1,137 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  4.12 job css
+/*----------------------------------------*/
+
+.rs-job-one {
+    .job-wrapper{
+        .job-item{
+            &:first-child{
+                border-top: 1px solid #F1F1F1;
+            }
+        }
+    }
+    .job-item {
+        padding: 40px 40px 40px 40px;
+        display: grid;
+        grid-template-columns: 480px 530px auto;
+        gap: 30px;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+        transition: all 0.4s ease;
+        border-bottom: 1px solid #F1F1F1;
+        cursor: pointer;
+        @media #{$laptop}{
+            padding: 30px 30px 30px 30px;
+            grid-template-columns: 400px 450px auto;
+        }
+        @media #{$lg}{
+            grid-template-columns: auto 400px auto;
+        }
+        @media #{$md}{
+            grid-template-columns: auto auto;
+        }
+        @media #{$sm}{
+            grid-template-columns: auto;
+            gap: 20px;
+        }
+        &:hover {
+            background: #F0F5DA94;
+            .job-number {
+                color: #acd601;
+            }
+            .job-title {
+                color: #acd601;
+            }
+            .rs-btn-circle {
+                background: var(--rs-theme-primary);
+            }
+        }
+    }
+    .job-btn{
+        .rs-btn-circle{
+            width: 50px;
+            height: 50px;
+            border-radius: 0;
+            background: #C9F31D52;
+            svg{
+                width: 16px;
+                height: 16px;
+                path{
+                    fill: var(--rs-theme-secondary);
+                }
+            }
+        }
+    }
+    .job-item-info {
+        display: flex;
+        gap: 20px 30px;
+        @media #{$mobile}{
+            flex-wrap: wrap;
+        }
+    }
+    .job-descrip {
+        margin-bottom: 0;
+        transition: all 0.4s ease;
+    }
+    .job-number {
+        font-size: 26px;
+        color: var(--rs-title-primary);
+        font-weight: 700;
+        line-height: 1.35;
+        transition: all 0.4s ease;
+        @media #{$xl}{
+            font-size: 36px;
+        }
+        @media #{$lg}{
+            font-size: 30px;
+        }
+    }
+    .job-title {
+        font-size: 28px;
+        margin-bottom: 20px;
+        transition: all 0.4s ease;
+        @media #{$xl}{
+            font-size: 30px;
+        }
+        @media #{$lg}{
+            font-size: 26px;
+        }
+        a{
+            &:hover{
+                color: #acd601;
+            }
+        }
+    }
+    .job-meta-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+        span {
+            line-height: 20px;
+            transition: all 0.4s ease;
+            @media #{$mobile}{
+                font-size: 14px;
+            }
+            &:first-child {
+                border-inline-end: 1px solid rgba(0, 0, 0, 0.2);
+                padding-inline-end: 8px;
+                margin-inline-end: 8px;
+                &::before{
+                    position: absolute;
+                    content: "";
+                    width: 10px;
+                }
+            }
+        }
+    }
+    .job-btn {
+        display: flex;
+        justify-content: end;
+        @media #{$md}{
+            justify-content: start;
+        }
+    }
+}
